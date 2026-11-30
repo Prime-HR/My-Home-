@@ -1,5 +1,5 @@
 /* AI For Ghana — Service Worker (offline support) */
-const CACHE = 'aig-v2';
+const CACHE = 'aig-v3';
 const CORE = [
   '/', '/learning-center', '/quiz', '/certificate',
   '/slide-to-video', '/teleprompter',
@@ -28,6 +28,10 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  // Never cache the TikTok sign-in/API, other websites, or a page opened with a sign-in code.
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/') ||
+      url.searchParams.has('code') || url.searchParams.has('state')) return;
 
   // Pages + data files: network-first, fall back to cache
   if (req.mode === 'navigate' || NETWORK_FIRST.test(req.url)) {
