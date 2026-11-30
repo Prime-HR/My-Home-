@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI For Ghana — TikTok Content Tool</title>
-    <meta name="description" content="Post and schedule AI education videos to @AIForGhana on TikTok — powered by the TikTok Content Posting API.">
+    <meta name="description" content="Sign in with TikTok and post AI education videos for Ghana — powered by the TikTok Content Posting API.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -245,6 +245,39 @@
         }
         .tool-footer a { color: rgba(255,255,255,0.35); text-decoration: none; }
         .tool-footer a:hover { color: rgba(255,255,255,0.7); }
+
+        /* ── Real TikTok posting (Login Kit + Content Posting API) ── */
+        .video-preview { display: none; width: 100%; max-height: 360px; margin-top: 1rem; border-radius: 12px; background: #000; }
+        .creator-line {
+            display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem;
+            padding: 0.75rem 1rem; border-radius: 10px;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.85rem; color: rgba(255,255,255,0.75);
+        }
+        .creator-line strong { color: #FCD116; }
+        .mode-row { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 0.25rem; }
+        .check-label {
+            display: flex; align-items: center; gap: 0.45rem; cursor: pointer;
+            font-size: 0.85rem !important; color: rgba(255,255,255,0.7) !important;
+            text-transform: none !important; letter-spacing: 0 !important; font-weight: 500;
+        }
+        .check-label input { width: auto !important; background: none !important; border: none !important; padding: 0 !important; accent-color: #FCD116; }
+        .check-label.is-disabled { opacity: 0.4; cursor: not-allowed; }
+        .switch-label { font-weight: 600; color: #fff !important; }
+        .small-note { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin: 0.25rem 0 0.5rem; line-height: 1.5; }
+        .disclose-box { margin-top: 0.5rem; padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid rgba(252,209,22,0.2); background: rgba(252,209,22,0.04); }
+        .label-note { font-size: 0.8rem; color: #FCD116; margin-top: 0.4rem; }
+        .consent { font-size: 0.8rem; color: rgba(255,255,255,0.55); text-align: center; margin: 0 0 0.75rem; }
+        .consent a { color: #FCD116; }
+        .btn-post:disabled { opacity: 0.45; cursor: not-allowed; }
+        .progress-box { margin-top: 1rem; }
+        .progress-bar { height: 6px; border-radius: 6px; background: rgba(255,255,255,0.08); overflow: hidden; }
+        .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #006B3C, #FCD116); transition: width 0.3s; }
+        .progress-text { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-top: 0.4rem; }
+        .post-log { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.35rem; }
+        .post-log-row { font-size: 0.75rem; color: rgba(255,255,255,0.55); font-family: 'DM Mono', monospace; }
+        .post-log-row.good { color: #4ade80; }
+        .post-log-row.bad { color: #f87171; }
     </style>
   <link rel="stylesheet" href="/enhance.css">
 </head>
@@ -261,7 +294,7 @@
     </a>
     <div class="tool-nav-right">
         <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Marketplace</a>
-        <a href="#" class="btn-tiktok-login" id="loginBtn" onclick="handleLogin(event)">
+        <a href="/api/tiktok/login" class="btn-tiktok-login" id="loginBtn" onclick="handleLogin(event)">
             <i class="fab fa-tiktok"></i> Connect TikTok
         </a>
     </div>
@@ -274,7 +307,7 @@
         Content Posting API · @AIForGhana
     </div>
     <h1>Post AI Videos<br>to <span class="gh-accent">Ghana</span></h1>
-    <p>Schedule and post AI education content directly to @AIForGhana on TikTok — no manual uploading.</p>
+    <p>Sign in with TikTok and post AI education videos straight to your account — no manual uploading.</p>
 </section>
 
 <!-- MAIN TOOL -->
@@ -285,25 +318,36 @@
         <div class="tool-card" style="margin-bottom:1.5rem;">
             <h3><i class="fas fa-video"></i> Upload Video</h3>
             <div class="upload-zone" id="uploadZone">
-                <input type="file" id="videoFile" accept="video/mp4,video/mov,video/avi,video/webm" onchange="handleFileSelect(this)">
+                <input type="file" id="videoFile" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" onchange="handleFileSelect(this)">
                 <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
                 <div class="upload-title">Drop your video here</div>
-                <div class="upload-hint">MP4, MOV, AVI · Max 500MB · 3s–10min</div>
+                <div class="upload-hint">MP4, MOV or WebM · up to 4 GB · <span id="durationHint">up to 10 minutes</span></div>
             </div>
             <div class="upload-preview" id="uploadPreview">
                 <div class="preview-icon"><i class="fas fa-film"></i></div>
                 <span class="preview-name" id="previewName">—</span>
                 <button class="preview-remove" onclick="clearFile()" title="Remove"><i class="fas fa-times"></i></button>
             </div>
+            <video id="videoPreview" class="video-preview" controls playsinline muted></video>
         </div>
 
         <div class="tool-card" style="margin-bottom:1.5rem;">
             <h3><i class="fas fa-pen"></i> Post Details</h3>
+            <div class="creator-line" id="creatorLine">
+                <i class="fab fa-tiktok"></i> <span id="creatorText">Sign in with TikTok to choose where this video goes.</span>
+            </div>
             <div class="field">
-                <label>Caption</label>
+                <label>How to send it</label>
+                <div class="mode-row">
+                    <label class="check-label"><input type="radio" name="mode" value="direct" checked onchange="updateUI()"> Post now to TikTok</label>
+                    <label class="check-label"><input type="radio" name="mode" value="draft" onchange="updateUI()"> Send to my TikTok inbox to finish there</label>
+                </div>
+            </div>
+            <div class="field">
+                <label for="caption">Caption</label>
                 <textarea id="caption" placeholder="AI is like a very fast market woman — she has seen a million transactions and knows exactly what you need before you ask. 🇬🇭" maxlength="2200" oninput="updateCharCount()"></textarea>
                 <div style="text-align:right;font-size:0.75rem;color:rgba(255,255,255,0.3);margin-top:0.25rem;">
-                    <span id="charCount">0</span>/2200
+                    <span id="charCount">0</span>/2200 (with hashtags)
                 </div>
             </div>
             <div class="field">
@@ -320,36 +364,45 @@
                     <span class="hashtag-pill" onclick="toggleTag(this)">#Accra</span>
                 </div>
             </div>
-            <div class="field">
-                <label>Who can view this video</label>
-                <select id="privacy">
-                    <option value="SELF_ONLY">Only me (draft)</option>
-                    <option value="FOLLOWER_OF_CREATOR">Followers only</option>
-                    <option value="PUBLIC_TO_EVERYONE" selected>Everyone (public)</option>
-                </select>
-            </div>
-            <div class="field">
-                <label>Allow viewers to</label>
-                <div style="display:flex;gap:1.5rem;margin-top:0.25rem;">
-                    <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:rgba(255,255,255,0.6);text-transform:none;letter-spacing:0;cursor:pointer;">
-                        <input type="checkbox" id="allowComment" checked style="width:auto;background:none;border:none;padding:0;accent-color:#FCD116;">
-                        Comments
+            <div class="direct-only">
+                <div class="field">
+                    <label for="privacy">Who can view this video</label>
+                    <select id="privacy" onchange="updateUI()" disabled>
+                        <option value="" selected disabled>Sign in to see your options</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Allow viewers to</label>
+                    <div class="mode-row">
+                        <label class="check-label" id="lblComment"><input type="checkbox" id="allowComment"> Comment</label>
+                        <label class="check-label" id="lblDuet"><input type="checkbox" id="allowDuet"> Duet</label>
+                        <label class="check-label" id="lblStitch"><input type="checkbox" id="allowStitch"> Stitch</label>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="check-label switch-label">
+                        <input type="checkbox" id="disclose" onchange="updateUI()"> Disclose video content
                     </label>
-                    <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:rgba(255,255,255,0.6);text-transform:none;letter-spacing:0;cursor:pointer;">
-                        <input type="checkbox" id="allowDuet" checked style="width:auto;background:none;border:none;padding:0;accent-color:#FCD116;">
-                        Duet
-                    </label>
-                    <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:rgba(255,255,255,0.6);text-transform:none;letter-spacing:0;cursor:pointer;">
-                        <input type="checkbox" id="allowStitch" checked style="width:auto;background:none;border:none;padding:0;accent-color:#FCD116;">
-                        Stitch
-                    </label>
+                    <div class="small-note">Turn on to disclose that this video promotes goods or services in exchange for something of value. Your video could promote yourself, a third party, or both.</div>
+                    <div id="discloseBox" class="disclose-box" style="display:none;">
+                        <label class="check-label" title="You need to indicate if your content promotes yourself, a third party, or both."><input type="checkbox" id="brandOrganic" onchange="updateUI()"> Your brand</label>
+                        <div class="small-note">You are promoting yourself or your own business.</div>
+                        <label class="check-label" id="lblBranded" title="You need to indicate if your content promotes yourself, a third party, or both."><input type="checkbox" id="brandContent" onchange="updateUI()"> Branded content</label>
+                        <div class="small-note">You are promoting another brand or a third party.</div>
+                        <div class="label-note" id="labelNote"></div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="check-label"><input type="checkbox" id="isAigc"> This video was made with AI (TikTok adds an "AI-generated" label)</label>
                 </div>
             </div>
         </div>
 
-        <button class="btn-post" id="postBtn" onclick="handlePost()">
-            <i class="fab fa-tiktok"></i> Post to @AIForGhana
+        <p class="consent" id="consentText">By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.</p>
+        <button class="btn-post" id="postBtn" onclick="handlePost()" disabled>
+            <i class="fab fa-tiktok"></i> <span id="postBtnText">Post to TikTok</span>
         </button>
+        <p class="small-note" id="postHint" style="text-align:center;margin-top:0.6rem;"></p>
     </div>
 
     <!-- RIGHT — Status & log -->
@@ -358,37 +411,30 @@
         <!-- Account status -->
         <div class="status-card">
             <h3 style="font-family:'Space Grotesk',sans-serif;font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:1rem;"><i class="fab fa-tiktok" style="color:rgba(255,255,255,0.4);margin-right:0.4rem;"></i> Account Status</h3>
-            <div class="status-row">
+            <div class="status-row" id="accountRow">
                 <span class="status-label">TikTok Account</span>
                 <span class="status-value" id="accountStatus">
                     <span class="status-dot dot-yellow"></span>Not connected
                 </span>
             </div>
             <div class="status-row">
-                <span class="status-label">Content Posting API</span>
-                <span class="status-value">
-                    <span class="status-dot dot-yellow"></span>Pending review
+                <span class="status-label">Posting</span>
+                <span class="status-value" id="postingStatus">
+                    <span class="status-dot dot-grey"></span>Waiting for sign-in
                 </span>
             </div>
-            <div class="status-row">
-                <span class="status-label">Login Kit</span>
-                <span class="status-value">
-                    <span class="status-dot dot-yellow"></span>Pending review
-                </span>
+            <div id="progressBox" class="progress-box" style="display:none;">
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="progress-text" id="progressText"></div>
             </div>
-            <div class="status-row">
-                <span class="status-label">App Status</span>
-                <span class="status-value">
-                    <span class="status-dot dot-yellow"></span>Draft — not submitted
-                </span>
-            </div>
+            <div id="postLog" class="post-log"></div>
         </div>
 
         <!-- Connect banner -->
-        <div class="connect-banner">
+        <div class="connect-banner" id="connectBanner">
             <h4>🇬🇭 Connect Your TikTok</h4>
-            <p>Sign in with TikTok to start posting AI education videos directly to @AIForGhana without manual uploading.</p>
-            <a href="#" class="btn-tiktok-login" onclick="handleLogin(event)" style="display:inline-flex;margin:0 auto;">
+            <p>Sign in with TikTok to post AI education videos straight from this page, without uploading them by hand.</p>
+            <a href="/api/tiktok/login" class="btn-tiktok-login" onclick="handleLogin(event)" style="display:inline-flex;margin:0 auto;">
                 <i class="fab fa-tiktok"></i> Sign in with TikTok
             </a>
         </div>
@@ -453,71 +499,458 @@
 </div>
 
 <script>
+    /* AI For Ghana — TikTok Content Tool
+       Sign in with TikTok (Login Kit) and post with the Content Posting API.
+       Everything secret happens on the server in /api/tiktok/*; this page never sees a token. */
+    const API = '/api/tiktok/';
+    const PRIVACY_LABELS = {
+        PUBLIC_TO_EVERYONE: 'Everyone',
+        MUTUAL_FOLLOW_FRIENDS: 'Friends (followers you follow back)',
+        FOLLOWER_OF_CREATOR: 'Followers',
+        SELF_ONLY: 'Only me'
+    };
+    const PROXY_MAX = 4 * 1024 * 1024;
+    const state = { connected: false, user: null, scope: '', creator: null, creatorError: '', duration: null, busy: false };
+    const $ = id => document.getElementById(id);
+
+    async function call(action, body) {
+        const opts = body === undefined
+            ? { credentials: 'same-origin', cache: 'no-store' }
+            : { method: 'POST', credentials: 'same-origin', cache: 'no-store',
+                headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+        let r;
+        try { r = await fetch(API + action, opts); }
+        catch (e) { throw new Error('No connection to the server. Check your internet and try again.'); }
+        const j = await r.json().catch(() => ({ ok: false, error: 'The server sent an unexpected reply (HTTP ' + r.status + ').' }));
+        if (!r.ok || j.ok === false) {
+            const err = new Error(j.error || ('Request failed (HTTP ' + r.status + ').'));
+            err.code = j.code;
+            throw err;
+        }
+        return j;
+    }
+
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function setStatus(id, dot, text) {
+        $(id).innerHTML = '<span class="status-dot dot-' + dot + '"></span>' + esc(text);
+    }
+
+    function log(msg, kind) {
+        const row = document.createElement('div');
+        row.className = 'post-log-row ' + (kind || '');
+        row.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '  ' + msg;
+        $('postLog').prepend(row);
+    }
+
+    // ── Sign in / out ──
+    function handleLogin(e) {
+        if (e) e.preventDefault();
+        if (state.connected) return signOut();
+        window.location.href = API + 'login';
+    }
+
+    async function signOut() {
+        try { await call('logout', {}); } catch (e) { /* the cookie is cleared anyway */ }
+        state.connected = false; state.user = null; state.creator = null; state.scope = '';
+        showToast('info', 'Signed out of TikTok.');
+        renderAccount();
+    }
+
+    async function finishSignIn() {
+        const q = new URLSearchParams(window.location.search);
+        if (!q.has('code') && !q.has('error')) return;
+        const code = q.get('code'), st = q.get('state'), error = q.get('error'), desc = q.get('error_description');
+        history.replaceState(null, '', window.location.pathname);   // never leave the code in the address bar
+        if (error) {
+            showToast('error', error === 'access_denied' ? 'TikTok sign-in was cancelled.' : 'TikTok sign-in failed: ' + (desc || error));
+            return;
+        }
+        try {
+            await call('callback', { code, state: st });
+            showToast('success', 'Connected to TikTok.');
+        } catch (e) {
+            showToast('error', e.message);
+        }
+    }
+
+    async function loadAccount() {
+        try {
+            const me = await call('me');
+            state.connected = !!me.connected;
+            state.user = me.user || null;
+            state.scope = me.scope || '';
+        } catch (e) {
+            state.connected = false;
+            setStatus('accountStatus', 'red', e.message);
+        }
+        state.creator = null; state.creatorError = '';
+        if (state.connected) await loadCreator();
+        renderAccount();
+    }
+
+    // Always fetch the latest creator info before posting (TikTok rule).
+    async function loadCreator() {
+        if (!state.connected) return;
+        try {
+            state.creator = (await call('creator', {})).creator;
+            state.creatorError = '';
+        } catch (e) {
+            state.creator = null;
+            state.creatorError = e.message;
+            if (e.code === 'not_signed_in' || e.code === 'access_token_invalid') state.connected = false;
+        }
+    }
+
+    function renderAccount() {
+        const btn = $('loginBtn');
+        if (state.connected) {
+            const name = (state.user && state.user.display_name) || 'your TikTok account';
+            btn.innerHTML = '<i class="fas fa-right-from-bracket"></i> Sign out';
+            setStatus('accountStatus', 'green', name);
+            $('connectBanner').style.display = 'none';
+        } else {
+            btn.innerHTML = '<i class="fab fa-tiktok"></i> Connect TikTok';
+            setStatus('accountStatus', 'yellow', 'Not connected');
+            $('connectBanner').style.display = '';
+        }
+        const c = state.creator;
+        if (c) {
+            $('creatorText').innerHTML = 'Posting to <strong>' + esc(c.creator_nickname || (state.user && state.user.display_name) || '') +
+                '</strong>' + (c.creator_username ? ' (@' + esc(c.creator_username) + ')' : '');
+            const max = Number(c.max_video_post_duration_sec) || 0;
+            $('durationHint').textContent = max ? 'up to ' + formatDuration(max) + ' for this account' : 'up to 10 minutes';
+            fillPrivacy(c.privacy_level_options || []);
+            setInteraction('allowComment', 'lblComment', c.comment_disabled, 'Comments are turned off in your TikTok settings.');
+            setInteraction('allowDuet', 'lblDuet', c.duet_disabled, 'Duet is turned off in your TikTok settings.');
+            setInteraction('allowStitch', 'lblStitch', c.stitch_disabled, 'Stitch is turned off in your TikTok settings.');
+            setStatus('postingStatus', 'green', 'Ready');
+        } else {
+            $('creatorText').textContent = state.connected
+                ? (state.creatorError || 'Could not load your TikTok posting options.')
+                : 'Sign in with TikTok to choose where this video goes.';
+            fillPrivacy(null);
+            setStatus('postingStatus', state.connected ? 'red' : 'grey', state.connected ? 'Cannot post right now' : 'Waiting for sign-in');
+        }
+        updateUI();
+    }
+
+    function formatDuration(sec) {
+        return sec >= 60 ? Math.floor(sec / 60) + ' min' + (sec % 60 ? ' ' + (sec % 60) + ' s' : '') : sec + ' s';
+    }
+
+    // Privacy comes only from TikTok's list, and nothing is chosen for the user (TikTok rule).
+    function fillPrivacy(options) {
+        const sel = $('privacy');
+        const keep = sel.value;
+        sel.innerHTML = '';
+        const ph = document.createElement('option');
+        ph.value = ''; ph.disabled = true; ph.selected = true;
+        ph.textContent = options ? 'Choose who can view this video' : 'Sign in to see your options';
+        sel.appendChild(ph);
+        (options || []).forEach(v => {
+            const o = document.createElement('option');
+            o.value = v; o.textContent = PRIVACY_LABELS[v] || v;
+            sel.appendChild(o);
+        });
+        sel.disabled = !options || !options.length;
+        if (keep && (options || []).includes(keep)) sel.value = keep;
+    }
+
+    function setInteraction(boxId, labelId, disabledByCreator, why) {
+        const box = $(boxId);
+        box.disabled = !!disabledByCreator;
+        if (disabledByCreator) box.checked = false;
+        $(labelId).classList.toggle('is-disabled', !!disabledByCreator);
+        $(labelId).title = disabledByCreator ? why : '';
+    }
+
+    function mode() {
+        return document.querySelector('input[name="mode"]:checked').value;
+    }
+
+    // ── Commercial content, consent text and the Post button ──
+    function updateUI() {
+        const direct = mode() === 'direct';
+        document.querySelectorAll('.direct-only').forEach(el => el.style.display = direct ? '' : 'none');
+        $('postBtnText').textContent = direct ? 'Post to TikTok' : 'Send to my TikTok inbox';
+
+        const disclose = $('disclose').checked;
+        $('discloseBox').style.display = disclose ? '' : 'none';
+        const organic = disclose && $('brandOrganic').checked;
+        const branded = disclose && $('brandContent').checked;
+
+        // Branded content cannot be private.
+        const sel = $('privacy');
+        const selfOnly = sel.querySelector('option[value="SELF_ONLY"]');
+        if (selfOnly) {
+            selfOnly.disabled = branded;
+            selfOnly.title = branded ? 'Branded content visibility cannot be set to private.' : '';
+            if (branded && sel.value === 'SELF_ONLY') {
+                sel.value = '';
+                showToast('info', 'Branded content visibility cannot be set to private. Please choose who can view it.');
+            }
+        }
+        const isPrivate = sel.value === 'SELF_ONLY';
+        $('brandContent').disabled = isPrivate;
+        $('lblBranded').classList.toggle('is-disabled', isPrivate);
+        $('lblBranded').title = isPrivate ? 'Branded content visibility cannot be set to private.'
+            : 'You need to indicate if your content promotes yourself, a third party, or both.';
+        if (isPrivate && $('brandContent').checked) $('brandContent').checked = false;
+
+        $('labelNote').textContent = branded ? "Your photo/video will be labeled as 'Paid partnership'"
+            : organic ? "Your photo/video will be labeled as 'Promotional content'" : '';
+
+        const music = '<a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>';
+        const bc = '<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a>';
+        $('consentText').innerHTML = direct && branded
+            ? "By posting, you agree to TikTok's " + bc + ' and ' + music + '.'
+            : "By posting, you agree to TikTok's " + music + '.';
+
+        // Why the button is not available yet.
+        let why = '';
+        const file = $('videoFile').files[0];
+        if (!state.connected) why = 'Sign in with TikTok first.';
+        else if (!state.creator) why = state.creatorError || 'Your TikTok posting options could not be loaded.';
+        else if (!file) why = 'Choose a video first.';
+        else if (tooLong()) why = 'This video is longer than ' + formatDuration(state.creator.max_video_post_duration_sec) + ', the most this account can post.';
+        else if (direct && !sel.value) why = 'Choose who can view this video.';
+        else if (direct && disclose && !organic && !branded) why = 'You need to indicate if your content promotes yourself, a third party, or both.';
+        else if (fullTitle().length > 2200) why = 'The caption with hashtags is longer than 2200 characters.';
+        else if (state.busy) why = 'Sending…';
+        $('postBtn').disabled = !!why;
+        $('postHint').textContent = why;
+    }
+
+    function tooLong() {
+        const max = state.creator && Number(state.creator.max_video_post_duration_sec);
+        return !!(max && state.duration && state.duration > max + 0.5);
+    }
+
     // ── File handling ──
+    let previewUrl = null;
     function handleFileSelect(input) {
         const file = input.files[0];
         if (!file) return;
-        document.getElementById('previewName').textContent = file.name + ' (' + (file.size / 1024 / 1024).toFixed(1) + 'MB)';
-        document.getElementById('uploadPreview').classList.add('show');
-        document.getElementById('uploadZone').style.borderColor = 'rgba(252,209,22,0.4)';
+        if (!videoType(file)) {
+            showToast('error', 'TikTok accepts MP4, MOV or WebM videos.');
+            clearFile();
+            return;
+        }
+        $('previewName').textContent = file.name + ' (' + (file.size / 1024 / 1024).toFixed(1) + ' MB)';
+        $('uploadPreview').classList.add('show');
+        $('uploadZone').style.borderColor = 'rgba(252,209,22,0.4)';
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = URL.createObjectURL(file);
+        const v = $('videoPreview');
+        state.duration = null;
+        v.onloadedmetadata = () => { state.duration = v.duration || null; updateUI(); };
+        v.src = previewUrl;
+        v.style.display = 'block';
+        updateUI();
     }
     function clearFile() {
-        document.getElementById('videoFile').value = '';
-        document.getElementById('uploadPreview').classList.remove('show');
-        document.getElementById('uploadZone').style.borderColor = '';
+        $('videoFile').value = '';
+        $('uploadPreview').classList.remove('show');
+        $('uploadZone').style.borderColor = '';
+        const v = $('videoPreview');
+        v.removeAttribute('src'); v.load(); v.style.display = 'none';
+        if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+        state.duration = null;
+        updateUI();
+    }
+    function videoType(file) {
+        const t = (file.type || '').toLowerCase();
+        if (t === 'video/mp4' || t === 'video/quicktime' || t === 'video/webm') return t;
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        return { mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm' }[ext] || '';
     }
 
     // ── Drag and drop ──
-    const zone = document.getElementById('uploadZone');
+    const zone = $('uploadZone');
     zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
     zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
     zone.addEventListener('drop', e => {
         e.preventDefault(); zone.classList.remove('dragover');
         const file = e.dataTransfer.files[0];
-        if (file && file.type.startsWith('video/')) {
-            document.getElementById('videoFile').files = e.dataTransfer.files;
-            handleFileSelect(document.getElementById('videoFile'));
+        if (file) {
+            $('videoFile').files = e.dataTransfer.files;
+            handleFileSelect($('videoFile'));
         }
     });
 
-    // ── Char count ──
-    function updateCharCount() {
-        document.getElementById('charCount').textContent = document.getElementById('caption').value.length;
-    }
-
-    // ── Hashtag toggle ──
-    function toggleTag(el) { el.classList.toggle('active'); }
-
-    // ── Get selected hashtags ──
+    // ── Caption ──
     function getHashtags() {
-        return Array.from(document.querySelectorAll('.hashtag-pill.active')).map(el => el.textContent);
+        return Array.from(document.querySelectorAll('.hashtag-pill.active')).map(el => el.textContent.trim());
     }
-
-    // ── Login ──
-    function handleLogin(e) {
-        e.preventDefault();
-        showToast('info', '⏳ TikTok app is pending review. Login will be enabled once approved.');
+    function fullTitle() {
+        const caption = $('caption').value.trim();
+        const lower = caption.toLowerCase();
+        const tags = getHashtags().filter(t => !lower.includes(t.toLowerCase()));
+        return (caption + (tags.length ? (caption ? '\n\n' : '') + tags.join(' ') : '')).trim();
     }
+    function updateCharCount() {
+        $('charCount').textContent = fullTitle().length;
+        updateUI();
+    }
+    function toggleTag(el) { el.classList.toggle('active'); updateCharCount(); }
 
     // ── Post ──
-    function handlePost() {
-        const file = document.getElementById('videoFile').files[0];
-        const caption = document.getElementById('caption').value.trim();
-        if (!file) { showToast('error', 'Please select a video file first.'); return; }
-        if (!caption) { showToast('error', 'Please add a caption.'); return; }
-        // In production: call TikTok Content Posting API here
-        showToast('info', '⏳ TikTok app pending review. API posting will be live once approved.');
+    async function handlePost() {
+        updateUI();
+        if ($('postBtn').disabled || state.busy) return;
+        const file = $('videoFile').files[0];
+        const direct = mode() === 'direct';
+        state.busy = true; updateUI();
+        progress(0, 'Checking with TikTok…');
+        try {
+            await loadCreator();                       // latest options right before sending
+            renderAccount();
+            if (!state.creator) throw new Error(state.creatorError || 'Your TikTok posting options could not be loaded.');
+            state.busy = true;
+            const body = { mode: direct ? 'direct' : 'draft', video_size: file.size };
+            if (direct) {
+                if (!state.creator.privacy_level_options.includes($('privacy').value)) {
+                    throw new Error('That "Who can view" option is no longer available. Please choose again.');
+                }
+                const disclose = $('disclose').checked;
+                body.post = {
+                    title: fullTitle(),
+                    privacy_level: $('privacy').value,
+                    allow_comment: $('allowComment').checked,
+                    allow_duet: $('allowDuet').checked,
+                    allow_stitch: $('allowStitch').checked,
+                    disclose,
+                    brand_organic_toggle: disclose && $('brandOrganic').checked,
+                    brand_content_toggle: disclose && $('brandContent').checked,
+                    is_aigc: $('isAigc').checked
+                };
+            }
+            const init = await call('init', body);
+            log((direct ? 'Posting ' : 'Sending to inbox ') + file.name, 'info');
+            await uploadFile(file, init);
+            progress(100, 'Uploaded. TikTok is processing the video…');
+            showToast('info', 'Uploaded. TikTok can take a few minutes to process it before it shows on your profile.');
+            await watchStatus(init.publish_id, direct);
+        } catch (e) {
+            progress(null);
+            log(e.message, 'bad');
+            showToast('error', e.message);
+            setStatus('postingStatus', 'red', 'Not sent');
+        } finally {
+            state.busy = false;
+            updateUI();
+        }
+    }
+
+    async function uploadFile(file, init) {
+        const type = videoType(file);
+        let viaServer = false;
+        for (let i = 0; i < init.ranges.length; i++) {
+            const [start, end] = init.ranges[i];
+            const piece = file.slice(start, end + 1);
+            const range = 'bytes ' + start + '-' + end + '/' + file.size;
+            let status;
+            if (!viaServer) {
+                try {
+                    const r = await fetch(init.upload_url, { method: 'PUT', headers: { 'Content-Type': type, 'Content-Range': range }, body: piece });
+                    status = r.status;
+                } catch (e) {
+                    // The browser could not talk to TikTok's upload server directly. Small videos can go through our server.
+                    if (piece.size <= PROXY_MAX && init.ranges.length === 1) viaServer = true;
+                    else throw new Error('Your browser could not upload to TikTok. Check your connection and try again.');
+                }
+            }
+            if (viaServer) {
+                let r;
+                try {
+                    r = await fetch(API + 'upload', { method: 'POST', credentials: 'same-origin',
+                        headers: { 'Content-Type': 'application/octet-stream', 'X-Upload-Url': init.upload_url,
+                            'X-Content-Range': range, 'X-Video-Type': type }, body: piece });
+                } catch (e) { throw new Error('Upload failed. Check your connection and try again.'); }
+                const j = await r.json().catch(() => ({}));
+                if (!r.ok || !j.ok) throw new Error(j.error || 'Upload failed (HTTP ' + r.status + ').');
+                status = j.upload_status;
+            }
+            if (status !== 201 && status !== 206) {
+                throw new Error(status === 403 ? 'The upload link expired. Please press Post again.'
+                    : 'TikTok did not accept the upload (HTTP ' + status + '). Please try again.');
+            }
+            progress(Math.round(((end + 1) / file.size) * 100), 'Uploading… ' + Math.round(((end + 1) / file.size) * 100) + '%');
+        }
+    }
+
+    const FAIL_REASONS = {
+        file_format_check_failed: 'TikTok could not read this video file. Use an MP4 (H.264) video.',
+        duration_check_failed: 'The video is too long or too short for TikTok.',
+        frame_rate_check_failed: 'The video frame rate is not supported (use 23–60 fps).',
+        picture_size_check_failed: 'The video size is not supported (each side must be 360–4096 pixels).',
+        internal: 'TikTok had a problem processing the video. Please try again.',
+        publish_cancelled: 'The post was cancelled.',
+        auth_removed: 'TikTok access was removed. Please sign in again.',
+        spam_risk_too_many_posts: 'This account has reached its posting limit for today.',
+        spam_risk_user_banned_from_posting: 'TikTok does not allow this account to post right now.',
+        spam_risk_text: 'TikTok did not accept the caption text.',
+        spam_risk: 'TikTok did not accept this post.'
+    };
+
+    async function watchStatus(publishId, direct) {
+        setStatus('postingStatus', 'yellow', 'Processing');
+        const until = Date.now() + 3 * 60 * 1000;
+        let last = '';
+        while (Date.now() < until) {
+            await new Promise(r => setTimeout(r, 5000));
+            let s;
+            try { s = (await call('status', { publish_id: publishId })).status || {}; }
+            catch (e) { if (e.code === 'rate_limit_exceeded') continue; throw e; }
+            if (s.status !== last) { last = s.status; }
+            if (s.status === 'PUBLISH_COMPLETE') {
+                progress(100, 'Posted to TikTok.');
+                setStatus('postingStatus', 'green', 'Posted');
+                log('Posted to TikTok. It can take a few minutes to show on your profile.', 'good');
+                showToast('success', 'Posted to TikTok. It can take a few minutes to show on your profile.');
+                return;
+            }
+            if (s.status === 'SEND_TO_USER_INBOX') {
+                progress(100, 'Sent to your TikTok inbox.');
+                setStatus('postingStatus', 'green', 'In your TikTok inbox');
+                log('Sent to your TikTok inbox. Open TikTok and tap the inbox notification to finish the post.', 'good');
+                showToast('success', 'Sent! Open TikTok and tap the inbox notification to finish the post.');
+                return;
+            }
+            if (s.status === 'FAILED') {
+                throw new Error(FAIL_REASONS[s.fail_reason] || ('TikTok could not post the video' + (s.fail_reason ? ' (' + s.fail_reason + ')' : '') + '.'));
+            }
+        }
+        progress(100, 'Still processing at TikTok.');
+        setStatus('postingStatus', 'yellow', 'Still processing');
+        log((direct ? 'TikTok is still processing the post.' : 'TikTok is still processing the draft.') +
+            ' It will appear on your account when it is done.', 'info');
+    }
+
+    function progress(pct, text) {
+        if (pct === null) { $('progressBox').style.display = 'none'; return; }
+        $('progressBox').style.display = '';
+        $('progressFill').style.width = pct + '%';
+        $('progressText').textContent = text || '';
     }
 
     // ── Toast ──
     function showToast(type, msg) {
-        const toast = document.getElementById('toast');
+        const toast = $('toast');
         const icons = { success: '✅', error: '❌', info: 'ℹ️' };
-        document.getElementById('toastIcon').textContent = icons[type] || 'ℹ️';
-        document.getElementById('toastText').textContent = msg;
+        $('toastIcon').textContent = icons[type] || 'ℹ️';
+        $('toastText').textContent = msg;
         toast.className = 'toast ' + type + ' show';
-        setTimeout(() => toast.classList.remove('show'), 4500);
+        clearTimeout(showToast.t);
+        showToast.t = setTimeout(() => toast.classList.remove('show'), 6000);
     }
+
+    ['allowComment', 'allowDuet', 'allowStitch'].forEach(id => $(id).addEventListener('change', updateUI));
+    $('videoPreview').style.display = 'none';
+    (async () => { await finishSignIn(); await loadAccount(); updateCharCount(); })();
 </script>
 </body>
 </html>
