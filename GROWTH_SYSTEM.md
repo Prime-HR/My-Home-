@@ -209,7 +209,7 @@ I built a [specific system relevant to them] that helps businesses like yours:
 
 I'd like to offer you a FREE 20-minute live demo — no strings attached.
 
-Book here: https://calendly.com/raufhusein/demo
+Book here: https://wa.me/233248837001?text=Hi%20Rauf%2C%20I%20visited%20raufhusein.site%20and%20I%27d%20like%20to%20book%20a%20free%20demo.
 
 If it's not a fit, no problem. If it is, we can talk next steps.
 

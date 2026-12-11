@@ -1,2 +1,12 @@
 tests
 TIKTOK_SETUP.md
+
+# Private notes: keep in the repo, never publish
+/CONTENT_CALENDAR.md
+/GROWTH_SYSTEM.md
+/HOSPITAL_PITCH_GUIDE.md
+/OUTREACH_TEMPLATES.md
+
+# Leftover temp and backup files
+*.tmp
+*.bak
