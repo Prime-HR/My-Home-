@@ -258,5 +258,10 @@
   "id": "market-agent",
   "name": "Market Match Agent",
   "meta": "AI Agent · Farmers & Buyers"
+ },
+ {
+  "id": "fraud-agent",
+  "name": "Fraud Watch Agent",
+  "meta": "AI Agent · Fraud & AML"
  }
 ]
