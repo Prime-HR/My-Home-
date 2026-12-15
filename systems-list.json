@@ -230,6 +230,11 @@
   "meta": "Business · Inventory"
  },
  {
+  "id": "whatsapp-sales-agent",
+  "name": "WhatsApp Sales Agent",
+  "meta": "AI Agent · WhatsApp Sales"
+ },
+ {
   "id": "wholesale-manager",
   "name": "PRIME/HR Wholesale Manager",
   "meta": "Business · Wholesale & Distribution"
