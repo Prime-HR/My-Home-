@@ -253,5 +253,10 @@
   "id": "ads-agent",
   "name": "Ads Manager Agent",
   "meta": "AI Agent · Facebook & Instagram Ads"
+ },
+ {
+  "id": "market-agent",
+  "name": "Market Match Agent",
+  "meta": "AI Agent · Farmers & Buyers"
  }
 ]
