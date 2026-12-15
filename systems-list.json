@@ -248,5 +248,10 @@
   "id": "fleet",
   "name": "Fleet Management System",
   "meta": "Logistics · Fleet"
+ },
+ {
+  "id": "ads-agent",
+  "name": "Ads Manager Agent",
+  "meta": "AI Agent · Facebook & Instagram Ads"
  }
 ]
