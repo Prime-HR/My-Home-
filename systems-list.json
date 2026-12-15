@@ -230,6 +230,11 @@
   "meta": "Business · Inventory"
  },
  {
+  "id": "invoice-agent",
+  "name": "Invoice & Accounting Agent",
+  "meta": "AI Agent · Invoices & Accounts"
+ },
+ {
   "id": "whatsapp-sales-agent",
   "name": "WhatsApp Sales Agent",
   "meta": "AI Agent · WhatsApp Sales"
