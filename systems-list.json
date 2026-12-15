@@ -230,6 +230,11 @@
   "meta": "Business · Inventory"
  },
  {
+  "id": "invoice-agent",
+  "name": "Invoice & Accounting Agent",
+  "meta": "AI Agent · Invoices & Accounts"
+ },
+ {
   "id": "whatsapp-sales-agent",
   "name": "WhatsApp Sales Agent",
   "meta": "AI Agent · WhatsApp Sales"
@@ -243,5 +248,15 @@
   "id": "fleet",
   "name": "Fleet Management System",
   "meta": "Logistics · Fleet"
+ },
+ {
+  "id": "ads-agent",
+  "name": "Ads Manager Agent",
+  "meta": "AI Agent · Facebook & Instagram Ads"
+ },
+ {
+  "id": "market-agent",
+  "name": "Market Match Agent",
+  "meta": "AI Agent · Farmers & Buyers"
  }
 ]

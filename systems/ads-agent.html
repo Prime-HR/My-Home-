@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ads Manager Agent: know which ads bring customers | Rauf Husein</title>
+<meta name="description" content="An AI ads assistant on WhatsApp for businesses that advertise on Facebook and Instagram. It reads your ad results every morning, warns you about ads that waste money, plans your budget, writes new ad texts and sends a report every Monday. It never changes your ads.">
+<link rel="canonical" href="https://www.raufhusein.site/systems/ads-agent">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Rauf Husein">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rauf Husein — Software Marketplace">
+<meta property="og:title" content="Ads Manager Agent — know which ads bring customers">
+<meta property="og:description" content="An AI ads assistant on WhatsApp for businesses that advertise on Facebook and Instagram. It reads your ad results every morning, warns you about ads that waste money, plans your budget, writes new ad texts and sends a report every Monday. It never changes your ads.">
+<meta property="og:url" content="https://www.raufhusein.site/systems/ads-agent">
+<meta property="og:image" content="https://www.raufhusein.site/assets/screenshots/ads-agent-chat-results.webp">
+<meta property="og:locale" content="en_GH">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/icon-192.png">
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Ads Manager Agent", "description": "An AI ads assistant on WhatsApp for businesses that advertise on Facebook and Instagram. It reads your ad results every morning, warns you about ads that waste money, plans your budget, writes new ad texts and sends a report every Monday. It never changes your ads.", "url": "https://www.raufhusein.site/systems/ads-agent", "applicationCategory": "BusinessApplication", "author": {"@type": "Person", "name": "Rauf Husein", "url": "https://www.raufhusein.site/"}, "areaServed": {"@type": "Country", "name": "Ghana"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.raufhusein.site/"}, {"@type": "ListItem", "position": 2, "name": "Systems", "item": "https://www.raufhusein.site/products"}, {"@type": "ListItem", "position": 3, "name": "Ads Manager Agent", "item": "https://www.raufhusein.site/systems/ads-agent"}]}]}</script>
+<style>
+:root{--gold:#F7C948;--green:#2ECC8F;--red:#FF5A6E;--text:#fff;--dim:rgba(255,255,255,.62);--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.045);--warm:linear-gradient(100deg,#F7C948,#FFB86B 35%,#2ECC8F);--kente:linear-gradient(90deg,#FF5A6E 0 33.3%,#F7C948 33.3% 66.6%,#2ECC8F 66.6% 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:3px;background:var(--kente);z-index:50}
+body::after{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(var(--c),.22),transparent 70%)}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 .8rem 'Space Grotesk',sans-serif;letter-spacing:.12em}
+.brand b{width:40px;height:40px;border-radius:12px;background:var(--warm);color:#111;display:flex;align-items:center;justify-content:center;letter-spacing:0;font-size:1rem}
+.nav-a{display:flex;gap:18px;align-items:center;font-size:.85rem}
+.nav-a a{text-decoration:none;color:var(--dim)} .nav-a a:hover{color:#fff}
+.crumbs{font-size:.8rem;color:var(--dim);margin:28px 0 18px}.crumbs a{text-decoration:none}.crumbs a:hover{color:#fff}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding:20px 0 50px}
+.ico{width:76px;height:76px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:2rem;color:rgb(var(--c));background:rgba(var(--c),.14);border:1px solid rgba(var(--c),.35);box-shadow:0 10px 30px rgba(var(--c),.2);margin-bottom:22px}
+.tag{display:inline-block;font:500 .7rem 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:rgb(var(--c));background:rgba(var(--c),.12);border:1px solid rgba(var(--c),.3);padding:4px 12px;border-radius:100px;margin-bottom:14px}
+h1{font:700 clamp(2.2rem,5vw,3.6rem)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin-bottom:16px}
+.lead{font-size:1.12rem;color:var(--dim);max-width:600px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:100px;text-decoration:none;font:600 .92rem 'Space Grotesk',sans-serif;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--warm);color:#111;box-shadow:0 8px 26px rgba(247,201,72,.3)}
+.btn-wa{background:#25D366;color:#062b14}
+.btn-line{border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.side{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;backdrop-filter:blur(14px)}
+.side h3{font:600 .75rem 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:.82rem;padding:6px 12px;border-radius:100px;background:rgba(var(--c),.10);border:1px solid rgba(var(--c),.28)}
+.side p{font-size:.88rem;color:var(--dim);margin-top:18px}
+.side strong{color:#fff}
+section{padding:40px 0}
+h2{font:700 clamp(1.6rem,3vw,2.2rem) 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;transition:border-color .25s,transform .25s}
+.box:hover{border-color:rgba(var(--c),.5);transform:translateY(-3px)}
+.box i{color:rgb(var(--c));font-size:1.3rem;margin-bottom:12px;display:block}
+.box b{display:block;font-family:'Space Grotesk',sans-serif;margin-bottom:4px}
+.box span{font-size:.86rem;color:var(--dim)}
+.steps{counter-reset:s}
+.steps .box b::before{counter-increment:s;content:counter(s);display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--warm);color:#111;align-items:center;justify-content:center;font-size:.85rem;margin-right:10px}
+.rel a{text-decoration:none}
+.cta{margin:30px 0 60px;text-align:center;border-radius:30px;padding:50px 24px;background:radial-gradient(ellipse at 50% 0%,rgba(247,201,72,.16),transparent 60%),var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--kente)}
+.cta p{color:var(--dim);max-width:520px;margin:0 auto}
+.cta .btns{justify-content:center}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:.8rem;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:26px}.nav-a .hide{display:none}}
+</style>
+<style>
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:6px}
+.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.shots a{display:block;cursor:zoom-in}.shots img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
+.shots figcaption{padding:12px 16px;font-size:.86rem;color:var(--dim)}
+.shots figcaption b{color:#fff;font-weight:600}
+.shots-note{font-size:.8rem;color:var(--dim);margin-top:12px}
+.shots-note a{color:var(--gold)}
+</style>
+<style>
+.problem{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.problem .box{border-color:rgba(255,90,110,.25)}.problem .box i{color:var(--red)}
+.note{font-size:.86rem;color:var(--dim);margin-top:14px}
+</style>
+</head>
+<body style="--c:167,139,250">
+<div class="wrap">
+<nav>
+  <a class="brand" href="/"><b>RH</b>RAUF HUSEIN</a>
+  <div class="nav-a"><a class="hide" href="/products">All systems</a><a class="hide" href="/contact">Contact</a><a class="btn btn-main" style="padding:9px 18px;font-size:.8rem" href="https://wa.me/233248837001?text=Hi%20Rauf%2C%20I%20visited%20raufhusein.site%20and%20I%27d%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener"><i class="fas fa-calendar-check"></i> Free demo</a></div>
+</nav>
+<div class="crumbs"><a href="/">Home</a> › <a href="/products">Systems</a> › Ads Manager Agent</div>
+
+<div class="hero">
+  <div>
+    <div class="ico"><i class="fas fa-bullhorn"></i></div>
+    <span class="tag">New · AI agent · WhatsApp</span>
+    <h1>Ads Manager Agent</h1>
+    <p class="lead">Know which Facebook and Instagram ads bring customers, and stop paying for the ones that don't. The agent reads your ad results every morning, tells you on WhatsApp what to keep, fix or stop, writes new ad texts, and sends you a short report every Monday.</p>
+    <div class="btns">
+      <a class="btn btn-main" href="https://wa.me/233248837001?text=Hi%20Rauf%2C%20I%20visited%20raufhusein.site%20and%20I%27d%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener"><i class="fas fa-calendar-check"></i> Book a free demo</a>
+      <a class="btn btn-wa" href="https://wa.me/233248837001?text=Hi%20Rauf%2C%20I%20saw%20the%20Ads%20Manager%20Agent%20on%20raufhusein.site%20and%20I%27d%20like%20a%20demo." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <a class="btn btn-line" href="/contact.html?product=ads-agent&amp;type=buy"><i class="fas fa-file-signature"></i> Get it for my business</a>
+    </div>
+  </div>
+  <aside class="side">
+    <h3>Made for</h3>
+    <div class="chips"><span>Fashion &amp; beauty shops</span><span>Restaurants &amp; food delivery</span><span>Real estate &amp; car dealers</span><span>Schools &amp; training centres</span><span>Social media managers</span><span>Anyone boosting posts</span></div>
+    <p><strong>Pricing:</strong> a one-off setup and a monthly plan. Your ad money stays with Meta. Start with a 2-week pilot. Ask on WhatsApp.</p>
+    <p><strong>Built by:</strong> Rauf Husein, Ghana <svg viewBox="0 0 30 20" width="18" height="12" aria-label="Ghana" role="img" style="vertical-align:-1px;border-radius:2px"><rect width="30" height="20" fill="#006B3F"/><rect width="30" height="13.33" fill="#FCD116"/><rect width="30" height="6.67" fill="#CE1126"/><path d="M15 7.6l.9 2.7h2.8l-2.3 1.7.9 2.7-2.3-1.7-2.3 1.7.9-2.7-2.3-1.7h2.8z" fill="#000"/></svg></p>
+  </aside>
+</div>
+
+<section>
+  <h2>The problem it solves</h2>
+  <div class="problem"><div class="box"><i class="fas fa-dice"></i><b>Boosting and hoping</b><span>You pay Meta every week, but you can't say which ad brought the customers and which brought nothing.</span></div><div class="box"><i class="fas fa-faucet-drip"></i><b>Money leaking</b><span>An ad with no results keeps spending for weeks, and an ad people have seen too often gets more and more expensive.</span></div><div class="box"><i class="fas fa-clock"></i><b>No time for Ads Manager</b><span>Too many numbers and settings, and new ideas for ads run out.</span></div></div>
+</section>
+
+<section>
+  <h2>What it does</h2>
+  <div class="grid"><div class="box"><i class="fas fa-chart-line"></i><b>Your results in plain words</b><span>Spend, WhatsApp chats, leads or sales, and the cost of each, compared with last week. Ask any time on WhatsApp.</span></div><div class="box"><i class="fas fa-triangle-exclamation"></i><b>Warnings before money is wasted</b><span>No results, costs going up, the same people seeing an ad too often, or a cost above your target.</span></div><div class="box"><i class="fas fa-scale-balanced"></i><b>Budget advice you can trust</b><span>"I have $300 for December." A split based on what each campaign really brings in, with a range of results to expect.</span></div><div class="box"><i class="fas fa-pen-nib"></i><b>New ad texts on request</b><span>3 versions in your tone, with your offers and prices and a button that fits the goal, ready to copy into Ads Manager.</span></div><div class="box"><i class="fas fa-calendar-week"></i><b>A report every Monday</b><span>A WhatsApp message with a link to the full report: the summary, the numbers and up to 3 recommendations.</span></div><div class="box"><i class="fas fa-gauge-high"></i><b>A dashboard for the owner</b><span>Every campaign, warning, recommendation, ad draft and report in one place, plus the month's spend against your budget.</span></div></div>
+</section>
+
+<section>
+  <h2>See it in action</h2>
+  <div class="shots"><figure><a href="/assets/screenshots/ads-agent-overview.webp" target="_blank" rel="noopener" title="Open full size"><img src="/assets/screenshots/ads-agent-overview.webp" alt="The Overview screen in the Ads Manager Agent" width="1920" height="1200" loading="lazy" decoding="async"></a><figcaption><b>Your ads at a glance.</b> Spend, chats, reach and clicks for the last 7 days, compared with the week before, with the campaigns that need attention and the ones doing well.</figcaption></figure><figure><a href="/assets/screenshots/ads-agent-chat-results.webp" target="_blank" rel="noopener" title="Open full size"><img src="/assets/screenshots/ads-agent-chat-results.webp" alt="Asking how the ads are doing in the Ads Manager Agent" width="1920" height="1200" loading="lazy" decoding="async"></a><figcaption><b>"How are my ads doing?"</b> The owner asks on WhatsApp. The agent answers with the system's numbers: the best ad, the one getting tired, and the one spending with no results.</figcaption></figure><figure><a href="/assets/screenshots/ads-agent-chat-plan.webp" target="_blank" rel="noopener" title="Open full size"><img src="/assets/screenshots/ads-agent-chat-plan.webp" alt="A budget plan on WhatsApp in the Ads Manager Agent" width="1920" height="1200" loading="lazy" decoding="async"></a><figcaption><b>Budget advice from real results.</b> "I have $300 for the rest of December." The money is split by what each campaign really brings in, and ads that waste money are left out.</figcaption></figure><figure><a href="/assets/screenshots/ads-agent-recommendations.webp" target="_blank" rel="noopener" title="Open full size"><img src="/assets/screenshots/ads-agent-recommendations.webp" alt="The Recommendations screen in the Ads Manager Agent" width="1920" height="1200" loading="lazy" decoding="async"></a><figcaption><b>Recommendations you act on.</b> From chats and the weekly report. The owner makes the change in Ads Manager, then marks it done. Budget changes are never more than 20% at a time.</figcaption></figure><figure><a href="/assets/screenshots/ads-agent-chat-drafts.webp" target="_blank" rel="noopener" title="Open full size"><img src="/assets/screenshots/ads-agent-chat-drafts.webp" alt="Asking for new ad texts in the Ads Manager Agent" width="1920" height="1200" loading="lazy" decoding="async"></a><figcaption><b>New ad texts on request.</b> A staff member asks for 3 new versions of an ad. They use the business's own offers and prices, and none of the words it never says.</figcaption></figure><figure><a href="/assets/screenshots/ads-agent-drafts.webp" target="_blank" rel="noopener" title="Open full size"><img src="/assets/screenshots/ads-agent-drafts.webp" alt="The Ad drafts screen in the Ads Manager Agent" width="1920" height="1200" loading="lazy" decoding="async"></a><figcaption><b>Drafts for the owner to approve.</b> Each draft is shown like a Facebook ad. Edit, approve and copy it into Ads Manager. Nothing is published by the agent.</figcaption></figure><figure><a href="/assets/screenshots/ads-agent-campaigns.webp" target="_blank" rel="noopener" title="Open full size"><img src="/assets/screenshots/ads-agent-campaigns.webp" alt="The Campaigns screen in the Ads Manager Agent" width="1920" height="1200" loading="lazy" decoding="async"></a><figcaption><b>Every campaign, in plain words.</b> Spend, results, cost per result, click rate and how often people saw each ad, with the warnings and a suggestion for each.</figcaption></figure><figure><a href="/assets/screenshots/ads-agent-report.webp" target="_blank" rel="noopener" title="Open full size"><img src="/assets/screenshots/ads-agent-report.webp" alt="The weekly report page in the Ads Manager Agent" width="1920" height="1200" loading="lazy" decoding="async"></a><figcaption><b>The Monday report.</b> Every Monday the owner gets a WhatsApp message with a link to this page: a short summary, the numbers and up to 3 recommendations.</figcaption></figure></div>
+  <p class="shots-note">Real screens from the working system, with a sample business, sample ad numbers and sample chats. Every number, warning and plan shown was worked out by the system. <a href="https://wa.me/233248837001?text=Hi%20Rauf%2C%20I%20visited%20raufhusein.site%20and%20I%27d%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener">Ask for a live demo</a> and we'll show it with your own ads.</p>
+</section>
+
+<section>
+  <h2>You stay in charge</h2>
+  <div class="grid"><div class="box"><i class="fas fa-hand"></i><b>It never changes your ads</b><span>It only has permission to read your ad results. You make every change yourself in Ads Manager, and your ad money stays with Meta.</span></div><div class="box"><i class="fas fa-calculator"></i><b>The system does the sums</b><span>Spend, results, costs and plans are worked out by the system from Meta's numbers, never guessed by the AI.</span></div><div class="box"><i class="fas fa-shield-halved"></i><b>Careful advice</b><span>Budget changes are never more than 20% at a time, new ads are not judged in their first days, and your banned words never go in an ad.</span></div><div class="box"><i class="fas fa-users-gear"></i><b>Only your team can use it</b><span>Only the WhatsApp numbers you add. Every look at the numbers, plan and draft is logged with who asked for it.</span></div></div>
+  <p class="note">Advice is based on your past results. No one can guarantee future results from ads. Facebook and Instagram ads for now; TikTok is planned for later.</p>
+</section>
+
+<section>
+  <h2>How to get it</h2>
+  <div class="grid steps"><div class="box"><b>Book a demo</b><span>See your own campaigns with warnings and a weekly report, from a simple export of your ads.</span></div><div class="box"><b>We connect your ad account</b><span>As a read-only user in your Meta Business settings. No password needed, and you can remove it any time.</span></div><div class="box"><b>We set your goals</b><span>What counts as a result, your target cost, your monthly budget, your offers and the tone of your ads.</span></div><div class="box"><b>Pilot, then go live</b><span>Use it for real for 2 weeks, then keep it with a monthly plan.</span></div></div>
+</section>
+
+<section class="rel">
+  <h2>Works well with</h2>
+  <div class="grid"><a class="box" href="/systems/whatsapp-sales-agent"><i class="fas fa-comments"></i><b>WhatsApp Sales Agent</b><span>AI Agent · WhatsApp Sales</span></a><a class="box" href="/systems/invoice-agent"><i class="fas fa-file-invoice-dollar"></i><b>Invoice &amp; Accounting Agent</b><span>AI Agent · Invoices &amp; Accounts</span></a><a class="box" href="/systems/customer-relationship-management"><i class="fas fa-users-cog"></i><b>Customer Relationship Management</b><span>Business · CRM</span></a><a class="box" href="/systems/e-commerce-platforms"><i class="fas fa-store"></i><b>E-commerce Platforms</b><span>Commerce · E-commerce</span></a><a class="box" href="/systems/restaurant"><i class="fas fa-utensils"></i><b>Restaurant Management System</b><span>Hospitality · Food &amp; Beverage</span></a><a class="box" href="/systems/content-management-systems-cms"><i class="fas fa-pen-to-square"></i><b>Content Management Systems (CMS)</b><span>Business · Content</span></a></div>
+</section>
+
+<div class="cta">
+  <h2>Stop paying for ads that don't work</h2>
+  <p>See which of your ads bring customers, from WhatsApp. Free demo, anywhere in Ghana.</p>
+  <div class="btns">
+    <a class="btn btn-main" href="https://wa.me/233248837001?text=Hi%20Rauf%2C%20I%20visited%20raufhusein.site%20and%20I%27d%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener"><i class="fas fa-calendar-check"></i> Book a free demo</a>
+    <a class="btn btn-wa" href="https://wa.me/233248837001?text=Hi%20Rauf%2C%20I%20saw%20the%20Ads%20Manager%20Agent%20on%20raufhusein.site%20and%20I%27d%20like%20a%20demo." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+  </div>
+</div>
+
+<footer><span>© 2026 Rauf Husein Software Marketplace, run by PrimeHR Ltd · <a href="/">raufhusein.site</a></span><span><a href="/products">All systems</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a></span></footer>
+</div>
+</body>
+</html>
