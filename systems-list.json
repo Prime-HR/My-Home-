@@ -263,5 +263,10 @@
   "id": "fraud-agent",
   "name": "Fraud Watch Agent",
   "meta": "AI Agent · Fraud & AML"
+ },
+ {
+  "id": "buying-agent",
+  "name": "Smart Buying Agent",
+  "meta": "AI Agent · Purchasing"
  }
 ]
