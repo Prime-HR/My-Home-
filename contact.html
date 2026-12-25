@@ -135,7 +135,8 @@
 <section class="contact-form-section">
         <div class="container">
             <h2>Send Us a Message</h2>
-            <form class="contact-form" id="contactForm" action="https://formsubmit.co/infoprime.hr.gh@gmail.com" method="POST">
+            <p id="formSent" role="status" hidden style="max-width:700px;margin:0 auto 1.5rem;padding:1rem 1.25rem;border:1px solid #00d4aa;border-radius:12px;text-align:center;">Thank you, your message has been sent. We will reply by email or phone.</p>
+            <form class="contact-form" id="enquiryForm" action="https://formsubmit.co/infoprime.hr.gh@gmail.com" method="POST">
                 <input type="hidden" name="_subject" value="New Demo Request from PrimeHR Website">
                 <input type="hidden" name="_captcha" value="false">
                 <input type="hidden" name="_template" value="table">
@@ -160,24 +161,32 @@
                     <label for="subject">I'm interested in *</label>
                     <select id="subject" name="subject" required>
                         <option value="">— Select a product or service —</option>
+                        <optgroup label="🤖 AI Agents">
+                            <option data-product="buying-agent">Smart Buying Agent</option>
+                            <option data-product="whatsapp-sales-agent">WhatsApp Sales Agent</option>
+                            <option data-product="invoice-agent">Invoice &amp; Accounting Agent</option>
+                            <option data-product="ads-agent">Ads Manager Agent</option>
+                            <option data-product="market-agent">Market Match Agent</option>
+                            <option data-product="fraud-agent">Fraud Watch Agent</option>
+                        </optgroup>
                         <optgroup label="🌾 Agriculture">
                             <option>Agricultural Intelligence Platform</option>
                             <option>Agricultural Marketplace</option>
                             <option>Farm Management Systems</option>
                         </optgroup>
                         <optgroup label="🏥 Healthcare">
-                            <option>MediCare Ghana</option>
+                            <option data-product="medicare">MediCare Ghana</option>
                             <option>Electronic Health Records (EHR)</option>
                             <option>Clinical Trial Management (CTMS)</option>
                         </optgroup>
                         <optgroup label="💰 Finance & Banking">
-                            <option>Core Banking System</option>
+                            <option data-product="core-banking">Core Banking System</option>
                             <option>Accounting Practice Management</option>
                             <option>Accounting Software</option>
-                            <option>Ghana Payroll & HR System</option>
+                            <option data-product="payroll-hr">Ghana Payroll & HR System</option>
                         </optgroup>
                         <optgroup label="🏫 Education">
-                            <option>GhanaSchoolApp</option>
+                            <option data-product="ghana-school">GhanaSchoolApp</option>
                             <option>Education School Management</option>
                             <option>Education Department Systems</option>
                         </optgroup>
@@ -187,7 +196,7 @@
                             <option>E-Government Platforms</option>
                         </optgroup>
                         <optgroup label="💼 Business Management">
-                            <option>Enterprise Resource Planning (ERP)</option>
+                            <option data-product="erp">Enterprise Resource Planning (ERP)</option>
                             <option>Customer Relationship Management (CRM)</option>
                             <option>Document Management Systems</option>
                             <option>Content Management Systems</option>
@@ -195,11 +204,11 @@
                             <option>Consulting Management Systems</option>
                         </optgroup>
                         <optgroup label="👥 HR & Workforce">
-                            <option>Applicant Tracking Systems (ATS)</option>
+                            <option data-product="ats">Applicant Tracking Systems (ATS)</option>
                             <option>Employee Self-Service Portals</option>
                         </optgroup>
                         <optgroup label="🏨 Hospitality & Events">
-                            <option>Hotel Management System (HMS)</option>
+                            <option data-product="hms">Hotel Management System (HMS)</option>
                             <option>Event Ticketing Systems</option>
                             <option>Appointment Scheduling</option>
                         </optgroup>
@@ -299,5 +308,33 @@
 </a>
 <button class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></button>
 <script src="script.js"></script>
+<script>
+// The form posts straight to its action address. Nothing here may block that or claim success early.
+(function () {
+  var form = document.getElementById('enquiryForm');
+  var params = new URLSearchParams(location.search);
+  var product = params.get('product');
+  var buying = params.get('type') === 'buy';
+  var btn = form.querySelector('.submit-btn');
+  var label = btn.innerHTML;
+
+  if (params.get('sent') === 'true') {
+    var note = document.getElementById('formSent');
+    note.hidden = false;
+    note.scrollIntoView({ block: 'center' });
+  }
+  if (product) {
+    var name = product === 'fashion-seller-pro' ? 'Fashion Seller Pro' : '';
+    Array.prototype.forEach.call(form.subject.options, function (o) {
+      if (o.getAttribute('data-product') === product) { o.selected = true; name = o.text; }
+    });
+    if (name) form.message.value = (buying ? 'I am interested in: ' : 'I would like a demo of: ') + name + '.';
+    if (buying) form.elements['enquiry-type'].value = 'purchase';
+  }
+  form.addEventListener('submit', function () { btn.textContent = 'Sending...'; btn.disabled = true; });
+  // Coming back with the Back button must not leave the button stuck.
+  window.addEventListener('pageshow', function () { btn.innerHTML = label; btn.disabled = false; });
+})();
+</script>
 </body>
 </html>

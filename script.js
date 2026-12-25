@@ -480,58 +480,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ================================================
-// CONTACT FORM
-// ================================================
-const contactForm = document.getElementById('contactForm');
-if (contactForm) {
-  // Pre-fill subject from URL
-  const urlParams = new URLSearchParams(window.location.search);
-  const productParam = urlParams.get('product');
-  const typeParam = urlParams.get('type');
-
-  if (productParam) {
-    const subjectMap = {
-      'medicare': 'Healthcare & MediCare Ghana',
-      'hms': 'Hotel Management System',
-      'core-banking': 'Core Banking System',
-      'erp': 'Enterprise Resource Planning',
-      'ghana-school': 'GhanaSchoolApp',
-      'ats': 'Applicant Tracking System',
-      'payroll-hr': 'Ghana Payroll & HR System',
-      'fashion-seller-pro': 'Fashion Seller Pro',
-    };
-    const subjectEl = document.getElementById('subject');
-    if (subjectEl && subjectMap[productParam]) {
-      // Pre-select or set message
-      const msgEl = document.getElementById('message');
-      if (msgEl) {
-        const prefix = typeParam === 'buy' ? 'I am interested in purchasing/licensing ' : 'I would like a demo of ';
-        msgEl.value = `${prefix}${subjectMap[productParam] || productParam}.`;
-      }
-    }
-  }
-
-  contactForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-    const btn = this.querySelector('.submit-btn');
-    const origText = btn.textContent;
-    btn.textContent = 'Sending...';
-    btn.disabled = true;
-
-    setTimeout(() => {
-      btn.textContent = '✓ Message Sent!';
-      btn.style.background = 'var(--teal)';
-      setTimeout(() => {
-        btn.textContent = origText;
-        btn.style.background = '';
-        btn.disabled = false;
-        contactForm.reset();
-      }, 3000);
-    }, 1500);
-  });
-}
-
-// ================================================
 // CONSOLE SIGNATURE
 // ================================================
 console.log('%c🚀 RAUF HUSEIN SOFTWARE MARKETPLACE 🚀', 'font-size:18px;color:#f5a623;font-weight:bold;');
